@@ -15,6 +15,7 @@ import datetime as dt
 import time
 import pandas as pd
 import continuousjog
+from gamepad import GamepadJog
 
 FONT = "Times New Roman"
 TEXT_SIZE = 12
@@ -504,6 +505,7 @@ class DeltaGUI:
         self.z_minus_button.grid(padx=7, pady=5, row=2, column=3)
 
         self.cjog = continuousjog.ContinuousJog(self)
+        self.gamepad = GamepadJog(self, self.cjog)
 
     def robotFrame(self, master, row=0, column=0, rowspan=1, columnspan=1, sticky=''):
         """ Frame on main screen responsible for visualising the robot """
